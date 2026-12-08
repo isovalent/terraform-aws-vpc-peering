@@ -2,42 +2,6 @@
 
 An opinionated Terraform module that can be used to create and manage a peering between two VPCs in AWS in a simplified way.
 
-<!-- BEGIN_TF_DOCS -->
-## Requirements
-
-| Name | Version |
-|------|---------|
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6 |
-
-## Providers
-
-No providers.
-
-## Modules
-
-| Name | Source | Version |
-|------|--------|---------|
-| <a name="module_main"></a> [main](#module\_main) | github.com/grem11n/terraform-aws-vpc-peering | v8.0.0 |
-
-## Resources
-
-No resources.
-
-## Inputs
-
-| Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| <a name="input_tags"></a> [tags](#input\_tags) | The tags to set on the resources created by this module. | `map(string)` | n/a | yes |
-| <a name="input_vpc_1_id"></a> [vpc\_1\_id](#input\_vpc\_1\_id) | The ID of the first VPC. | `string` | n/a | yes |
-| <a name="input_vpc_1_region"></a> [vpc\_1\_region](#input\_vpc\_1\_region) | The region where the first VPC has been created. | `string` | n/a | yes |
-| <a name="input_vpc_2_id"></a> [vpc\_2\_id](#input\_vpc\_2\_id) | The ID of the second VPC. | `string` | n/a | yes |
-| <a name="input_vpc_2_region"></a> [vpc\_2\_region](#input\_vpc\_2\_region) | The region where the first VPC has been created. | `string` | n/a | yes |
-
-## Outputs
-
-No outputs.
-<!-- END_TF_DOCS -->
-
 ## License
 
 Copyright 2022 Isovalent, Inc.
