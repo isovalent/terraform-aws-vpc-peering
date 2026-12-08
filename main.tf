@@ -13,7 +13,7 @@
 // limitations under the License.
 
 module "main" {
-  source = "github.com/grem11n/terraform-aws-vpc-peering?ref=v8.0.0"
+  source = "github.com/grem11n/terraform-aws-vpc-peering?ref=99eefabfef1651fb68a8721bde8eeddef30855a4"
 
   providers = {
     aws.this = aws.this
