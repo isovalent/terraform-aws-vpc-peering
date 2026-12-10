@@ -17,6 +17,42 @@
       "matchDatasources": ["github-releases"],
       "matchPackageNames": ["hashicorp/terraform"],
       "automerge": false
+    },
+    {
+      "description": "Keep native Terraform updates from replacing Git commit pins.",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["module"],
+      "matchDatasources": ["github-tags"],
+      "matchCurrentValue": "/^[a-fA-F0-9]{40}$/",
+      "enabled": false
+    },
+    {
+      "description": "Review updates to commit-pinned Terraform modules.",
+      "matchManagers": ["custom.regex"],
+      "matchDepTypes": ["terraform-git-module"],
+      "automerge": false
+    },
+    {
+      "description": "Ignore moved Terraform release tags.",
+      "matchManagers": ["custom.regex"],
+      "matchDepTypes": ["terraform-git-module"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the release tag for a commit-pinned Terraform Git module.",
+      "managerFilePatterns": ["**/*.tf"],
+      "matchStringsStrategy": "recursive",
+      "matchStrings": [
+        "(?:^|\\r?\\n)[ \\t]*source[ \\t]*=[ \\t]*\"(?:git::)?(?:https://|ssh://git@|git@)?github\\.com[/:](?<depName>[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+?)(?:\\.git)?(?://[^?\"\\r\\n]+)?\\?ref=[^\"\\r\\n]+\"[ \\t]+#[ \\t]*renovate:[ \\t]+tag=[^\\s]+",
+        "\\?ref=(?<currentDigest>[a-fA-F0-9]{40})\"[ \\t]+#[ \\t]*renovate:[ \\t]+tag=(?<currentValue>[^\\s]+)"
+      ],
+      "datasourceTemplate": "github-tags",
+      "depTypeTemplate": "terraform-git-module",
+      "autoReplaceStringTemplate": "?ref={{{newDigest}}}\" # renovate: tag={{{newValue}}}"
     }
   ]
 }
